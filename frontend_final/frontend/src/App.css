@@ -1,0 +1,340 @@
+/* ===================================================================
+   Design tokens
+   Theme: industrial ledger — slate + amber/rust risk signals,
+   monospace for data, a confident sans for headers.
+   =================================================================== */
+:root {
+  --ink-950: #14181d;
+  --ink-900: #1b2027;
+  --ink-800: #262d36;
+  --ink-700: #353e49;
+  --ink-500: #6b7785;
+  --ink-300: #a7b0bb;
+  --ink-100: #e7eaed;
+  --paper: #f6f4ef;
+
+  --green: #2f7a4d;
+  --green-bg: #e3efe6;
+  --amber: #b6741b;
+  --amber-bg: #f6e9d4;
+  --red: #a8362a;
+  --red-bg: #f3e1de;
+
+  --accent: #c4581f; /* rust accent, used sparingly */
+
+  --font-display: "Georgia", "Iowan Old Style", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Consolas, monospace;
+
+  --radius: 3px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink-900);
+  font-family: var(--font-body);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2.5rem 1.75rem 5rem;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid var(--ink-900);
+  padding-bottom: 1.25rem;
+  margin-bottom: 2.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.app-header .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 0.4rem;
+}
+
+.app-header h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.app-header .status {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-500);
+  text-align: right;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  background: var(--ink-300);
+}
+.status-dot.up { background: var(--green); }
+.status-dot.down { background: var(--red); }
+
+/* ---------- Layout grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--ink-100);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.panel h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0 0 1rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.panel h2 .count {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-500);
+  font-weight: normal;
+}
+
+/* ---------- Risk badges ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.badge.Green { background: var(--green-bg); color: var(--green); }
+.badge.Green::before { background: var(--green); }
+.badge.Amber { background: var(--amber-bg); color: var(--amber); }
+.badge.Amber::before { background: var(--amber); }
+.badge.Red { background: var(--red-bg); color: var(--red); }
+.badge.Red::before { background: var(--red); }
+
+/* ---------- Filters ---------- */
+.filters {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+select, button.filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--ink-300);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink-800);
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: var(--ink-900);
+  color: #fff;
+  border-color: var(--ink-900);
+}
+
+/* ---------- Table ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  padding: 0.5rem 0.6rem;
+  border-bottom: 2px solid var(--ink-900);
+}
+
+tbody td {
+  padding: 0.6rem 0.6rem;
+  border-bottom: 1px solid var(--ink-100);
+}
+
+tbody tr:hover {
+  background: var(--paper);
+}
+
+td.num, th.num {
+  font-family: var(--font-mono);
+  text-align: right;
+}
+
+/* ---------- Recommendation cards ---------- */
+.rec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.rec-card {
+  border: 1px solid var(--ink-100);
+  border-left: 3px solid var(--ink-900);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  background: #fff;
+}
+
+.rec-card.Green { border-left-color: var(--green); }
+.rec-card.Amber { border-left-color: var(--amber); }
+.rec-card.Red { border-left-color: var(--red); }
+
+.rec-card .product {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  margin-bottom: 0.4rem;
+}
+
+.rec-card .supplier {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.rec-card .meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-700);
+}
+
+/* ---------- Predictor form ---------- */
+.predictor-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+  min-width: 110px;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-500);
+}
+
+.field input {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--ink-300);
+  border-radius: var(--radius);
+}
+
+.predict-btn {
+  background: var(--ink-900);
+  color: #fff;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.predict-btn:hover { background: var(--accent); }
+.predict-btn:disabled { background: var(--ink-300); cursor: not-allowed; }
+
+.predict-result {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 0.85rem;
+}
+
+.predict-result ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+}
+
+/* ---------- Loading / error states ---------- */
+.state-msg {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-500);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.state-msg.error {
+  color: var(--red);
+}
+
+.error-banner {
+  background: var(--red-bg);
+  color: var(--red);
+  border-radius: var(--radius);
+  padding: 0.8rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin-bottom: 1.5rem;
+}
